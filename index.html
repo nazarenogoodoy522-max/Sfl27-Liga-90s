@@ -232,7 +232,7 @@ function zn(i,n){const nmL=LGS[lg][0],p=pyr(),cf=confL(),k=p?p.indexOf(nmL):-1;
  if(p&&k<p.length-1&&i>=n-3)return 'r';
  for(const [id,a,b] of QL()){if(i+1>=a&&i+1<=b)return id==='li'?'g':id==='s2'?(cf==='UEFA'?'b':'y'):'y'}return ''}
 function zLb(z){const cf=confL(),o=!t1(lg);return z==='g'?(o?'Ascenso':contName('li')):z==='b'?'Europa League':z==='y'?(cf==='UEFA'?'Conference League':contName('s2')):'Descenso'}
-function tblH(list,end,cut,zon){const zs=zon?list.map((t,i)=>zn(i,list.length)):null;
+function tblH(list,end,cut,zon){const M=!!(season&&season.m),zs=zon?list.map((t,i)=>{const z=zn(i,list.length);return M||z==='r'?z:''}):null;if(!M)cut=0;
  let html='<div class="card"><table><tr><th>#<th>Club<th>PJ<th>G<th>E<th>P<th>DG<th>Pts</tr>'+list.map((t,i)=>{const r=T.tab[t],z=zs?zs[i]:'';return`<tr class="${t===club&&!nf()?'me ':''}${cut&&i<cut?'qa ':''}${z?'z-'+z:''}"><td>${i+1}<td>${bg(t)}${nm(t)}${end&&i===0?' 🏆':''}${tn(t)?' <span class="tc">🏆'+tn(t)+'</span>':''}${(r.f&&r.f.length)?'<div class="fm">'+r.f.map(x=>'<i class="'+x+'">'+x.toUpperCase()+'</i>').join('')+'</div>':''}<td>${r.p}<td>${r.w}<td>${r.d}<td>${r.l}<td>${r.gf-r.ga}<td><b>${r.pt}</b></tr>`}).join('')+'</table>';
  if(zs){const E={g:'🟢',b:'🔵',y:'🟡',r:'🔴'},u=['g','b','y','r'].filter(z=>zs.includes(z));if(u.length)html+='<div class="lg">'+u.map(z=>E[z]+' '+zLb(z)).join(' · ')+' · ⚪ Sin clasificación</div>'}
  return html+'</div>'}
@@ -421,7 +421,7 @@ function lowerLg(){return lowerN(LGS[lg][0])}
 function mlSave(){try{const mv={};LI.forEach((v,j)=>{if(v!==LI0[j])mv[ALL[j][0]+'|'+LGS[LI0[j]][0]]=LGS[v][0]});localStorage.setItem('sf27ml',JSON.stringify({ln:LGS[lg][0],cn:ALL[club][0],yr:master.yr,ql:master.ql,ex:master.ex||[],hist:master.hist,mk:master.mk,pk:master.pk,cq:master.cq,mv}))}catch(e){}}
 function mlLoad(){try{return JSON.parse(localStorage.getItem('sf27ml')||'null')}catch(e){return null}}
 function beginSeason(go){free=false;if(!go){cpOpen();return}
- const q=[],cf=[];if((master.ex||[]).includes('su')&&avail(COMPS[ix('su')])){q.push(ix('su'));cf.push(null)}q.push(0,3);cf.push(null,null);
+ const q=[],cf=[];if((master.ex||[]).includes('su')&&avail(COMPS[ix('su')])){q.push(ix('su'));cf.push(null)}q.push(0,ix('in'),3);cf.push(null,null,null);
  (master.pk||[]).forEach(k=>{const[id,c]=k.split('|');q.push(ix(id));cf.push(c)});
  (master.ex||[]).filter(x=>x!=='su').forEach(id=>{if(avail(COMPS[ix(id)])){q.push(ix(id));cf.push(null)}});
  season={q,cf,p:0,res:[],m:1};startComp(q[0])}
