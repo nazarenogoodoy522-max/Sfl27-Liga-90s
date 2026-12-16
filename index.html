@@ -843,4 +843,14 @@ const sh=window.show;window.show=function(id){if(id!=='mt'&&ctx)ambOff(.2);retur
 })();
 </script>
 <div style="text-align:center;padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));font:600 13px system-ui;opacity:.7">Hecho en Uruguay 🇺🇾</div>
+<style>:focus-visible{outline:4px solid #ffb000!important;outline-offset:2px}</style>
+<script>addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key],a=document.activeElement;
+if(!d){if(e.key==='Enter'&&a&&a.hasAttribute('onclick')&&!/BUTTON|A|INPUT|SELECT|TEXTAREA/.test(a.tagName)){e.preventDefault();a.click()}return}
+if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&d[0])return;
+const l=[...document.querySelectorAll('button,a[href],select,input,textarea,[onclick]')].filter(x=>!x.disabled&&x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden');
+l.forEach(x=>{if(x.tabIndex<0)x.tabIndex=0});e.preventDefault();
+if(!l.includes(a)){if(l[0])l[0].focus();return}
+const c=x=>{const r=x.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},p=c(a);let best,min=1e9;
+l.forEach(x=>{if(x===a)return;const q=c(x),dx=q[0]-p[0],dy=q[1]-p[1],f=dx*d[0]+dy*d[1];if(f<=4)return;const s=f+3*Math.abs(dx*d[1]-dy*d[0]);if(s<min){min=s;best=x}});
+if(best){best.focus();best.scrollIntoView({block:'nearest',inline:'nearest'})}else scrollBy(0,d[1]*200)})</script>
 </body></html>
