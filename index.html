@@ -500,7 +500,7 @@ function nextComp(){season.p++;startComp(season.q[season.p])}
 function startComp(i){
  CFX=(season&&season.m&&season.cf&&season.cf[season.p])||null;const c0=COMPS[i],c={...c0,n:cname(c0)};if(season&&season.m)c.n=(c0.id==='ap'?lgn()+' · Liga':c.n)+' '+master.yr;
  const pool=c.ct?contPool(c):c.id==='mu'?sh(lgIdx().filter(j=>j!==club).sort((a,b)=>rt(b)-rt(a)).slice(0,31)):c.id==='ca'?sh(lgIdx().filter(j=>j!==club&&CA.includes(nm(j)))):sh(lgIdx().filter(j=>j!==club));
- CFX=null;const teams=[club,...pool.slice(0,c.k-1)];
+ CFX=null;if(FORCE)club=FORCE[0];const teams=FORCE?FORCE.slice():[club,...pool.slice(0,c.k-1)];FORCE=null;
  T={c,teams,r:0,last:[],out:false,tab:{}};const z=()=>({p:0,w:0,d:0,l:0,gf:0,ga:0,pt:0,f:[]});
  if(c.t==='l'){T.rounds=rr(sh(teams));teams.forEach(t=>T.tab[t]=z())}
  else if(c.t==='g'){const arr=sh(teams),G=[];for(let g=0;g<arr.length;g+=4)G.push({t:arr.slice(g,g+4)});G.forEach(g=>{g.rounds=rr(sh(g.t));g.t.forEach(t=>T.tab[t]=z())});T.G=G;T.gm={};G.forEach((g,gi)=>g.t.forEach(t=>T.gm[t]=gi));T.gi=G.findIndex(g=>g.t.includes(club));T.gv=T.gi;T.teams=G[T.gi].t;T.rounds=G[T.gi].rounds;T.ph='g'}
@@ -853,4 +853,16 @@ if(!l.includes(a)){if(l[0])l[0].focus();return}
 const c=x=>{const r=x.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},p=c(a);let best,min=1e9;
 l.forEach(x=>{if(x===a)return;const q=c(x),dx=q[0]-p[0],dy=q[1]-p[1],f=dx*d[0]+dy*d[1];if(f<=4)return;const s=f+3*Math.abs(dx*d[1]-dy*d[0]);if(s<min){min=s;best=x}});
 if(best){best.focus();best.scrollIntoView({block:'nearest',inline:'nearest'})}else scrollBy(0,d[1]*200)})</script>
+<script>var FORCE=null,_sc=startComp;
+startComp=function(i){const c=COMPS[i];if(!nf()||season||!c||!c.k||['ap','in','cl','su','am'].includes(c.id))return _sc(i);pkOpen(i)};
+function pkOpen(i){const c=COMPS[i],reg=c.id==='cwc'?null:confL(),all=(c.ct?ALL.map((_,j)=>j).filter(j=>confJ(j)!==null&&(!reg||confJ(j)===reg)):lgIdx()).slice().sort((a,b)=>rt(b)-rt(a));if(all.length<c.k)return _sc(i);
+let o=document.getElementById('pkO');if(o)o.remove();o=document.createElement('div');o.id='pkO';o.style.cssText='position:fixed;inset:0;z-index:99;background:var(--bg,#0b1220);overflow:auto;padding:14px 14px 100px';
+const sel=new Set(all.slice(0,c.k)),h=document.createElement('h2'),bar=document.createElement('div'),go=document.createElement('button'),au=document.createElement('button'),ca=document.createElement('button');
+h.textContent='Elegí los equipos: '+cname(c);h.style.margin='4px 0 10px';o.appendChild(h);
+const upd=()=>{go.textContent='▶ Empezar ('+sel.size+'/'+c.k+')';go.disabled=sel.size!==c.k;go.style.opacity=go.disabled?.5:1};
+all.forEach(j=>{const l=document.createElement('label'),k=document.createElement('input'),s=document.createElement('span');k.type='checkbox';k.checked=sel.has(j);k.style.cssText='width:22px;height:22px;margin-right:12px';k.onchange=()=>{k.checked?sel.add(j):sel.delete(j);upd()};s.textContent=nm(j);l.style.cssText='display:flex;align-items:center;padding:10px 4px;border-bottom:1px solid var(--ln,#334)';l.append(k,s);o.appendChild(l)});
+bar.style.cssText='position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card,#16213a);border-top:1px solid var(--ln,#334)';
+go.className='btn';au.className='btn g';ca.className='btn g';au.textContent='Automático';ca.textContent='Cancelar';[go,au,ca].forEach(b=>{b.style.flex='1';b.style.margin='0'});
+go.onclick=()=>{if(sel.size!==c.k)return;FORCE=[...sel];o.remove();_sc(i)};au.onclick=()=>{o.remove();_sc(i)};ca.onclick=()=>o.remove();
+bar.append(go,au,ca);o.appendChild(bar);document.body.appendChild(o);upd();go.focus()}</script>
 </body></html>
